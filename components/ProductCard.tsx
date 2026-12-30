@@ -54,7 +54,7 @@ export default function ProductCard({ p, full = false }: { p: Product; full?: bo
         {/* Sale Badge */}
         {!soldOut && !!p.oldPrice && p.oldPrice > p.price && (
           <span className="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
-            Sale
+            {Number(p.oldPrice) > p.price ? `${Math.round((1 - p.price / Number(p.oldPrice)) * 100)}% OFF` : "SALE"}
           </span>
         )}
       </Link>
