@@ -8,12 +8,12 @@ export const metadata = { title: "Jutawala", description: "Shoe store in Banglad
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className="scroll-smooth">
+      <body className="flex min-h-screen flex-col bg-gray-50/60 text-gray-900 antialiased selection:bg-navy selection:text-white">
         <CartProvider>
           <Tracker />
           <Header />
-          <main className="mx-auto min-h-screen max-w-6xl px-4 py-6">{children}</main>
+          <main className="w-full flex-1">{children}</main>
           <Footer />
         </CartProvider>
       </body>

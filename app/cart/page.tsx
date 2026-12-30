@@ -1,4 +1,5 @@
 "use client";
+import { authHeaders } from "@/lib/auth";
 import Location from "@/components/Location";
 import { useState } from "react";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function CartPage() {
     try {
       const res = await fetch(`${API}/api/orders`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify({ ...form, zone, items, source: getSource() }),
       });
       const data = await res.json();
