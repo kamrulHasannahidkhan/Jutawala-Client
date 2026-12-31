@@ -1,4 +1,5 @@
 "use client";
+import SearchBox from "./SearchBox";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -181,12 +182,7 @@ export default function Header() {
                 d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
               />
             </svg>
-            <input
-              name="q"
-              placeholder="Search shoes..."
-              aria-label="Search shoes"
-              className="w-48 rounded-full border border-gray-200 bg-gray-100/80 py-2 pl-9 pr-4 text-sm text-gray-900 placeholder-gray-500 outline-none transition-all focus:w-60 focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/15 lg:w-56"
-            />
+            <SearchBox className="w-48 rounded-full border border-gray-200 bg-gray-100/80 py-2 pl-9 pr-4 text-sm text-gray-900 placeholder-gray-500 outline-none transition-all focus:w-60 focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/15 lg:w-56" />
           </form>
 
           <Link
@@ -253,12 +249,7 @@ export default function Header() {
               d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
             />
           </svg>
-          <input
-            name="q"
-            placeholder="Search shoes..."
-            aria-label="Search shoes"
-            className="w-full rounded-full border border-gray-200 bg-gray-100/80 py-2 pl-9 pr-4 text-sm text-gray-900 placeholder-gray-500 outline-none transition-all focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/15"
-          />
+          <SearchBox className="w-full rounded-full border border-gray-200 bg-gray-100/80 py-2 pl-9 pr-4 text-sm text-gray-900 placeholder-gray-500 outline-none transition-all focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/15" />
         </form>
       </div>
     </header>

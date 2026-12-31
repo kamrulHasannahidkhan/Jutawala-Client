@@ -1,3 +1,4 @@
+import WhatsApp from "@/components/WhatsApp";
 import CartProvider from "@/components/Cart";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="w-full flex-1">{children}</main>
           <Footer />
         </CartProvider>
+        <WhatsApp />
       </body>
     </html>
   );

@@ -3,7 +3,6 @@ import HomeProducts from "@/components/HomeProducts";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import ProductCard from "@/components/ProductCard";
 import { Content, Department, Product, useData } from "@/lib/api";
 
 function Home() {
@@ -13,72 +12,49 @@ function Home() {
 
   const c = useData<Content>("content").data[0];
   const departments = useData<Department>("departments").data;
-  const { data: products, loading } = useData<Product>("products");
+  const { data: products } = useData<Product>("products");
 
   const list = products.filter(
-    (p) => p.title.toLowerCase().includes(q) && (!category || p.category?.toLowerCase() === category)
+    (p) =>
+      p.title.toLowerCase().includes(q) &&
+      (!category || p.category?.toLowerCase() === category)
   );
 
   return (
-    <div className="space-y-14 pb-8">
-      {/* Full-Image Hero Section */}
-      <div className="mx-auto max-w-[1600px] px-4 pt-4">
-        <section className="relative min-h-[300px] w-full overflow-hidden rounded-xl bg-navy text-white shadow-xl sm:min-h-[340px] md:min-h-[380px] lg:min-h-[420px]">
-          {/* Full Background Image */}
-          {c?.heroImage && (
+    <div className="space-y-10 pb-12">
+      {/* Hero Banner — aligned with Header */}
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-6 lg:px-8">
+        <section className="relative w-full overflow-hidden rounded-2xl border border-gray-200/70 bg-white shadow-sm">
+          {c?.heroImage ? (
             <img
               src={c.heroImage}
-              alt={c?.heroTitle || "Featured footwear"}
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              alt={c?.heroTitle || "Jutawala Banner"}
+              style={{ filter: "blur(0.6px)" }}
+              className="block h-auto w-full scale-[1.01] object-contain"
             />
+          ) : (
+            <div className="flex aspect-[3/1] w-full items-center justify-center bg-navy text-white">
+              <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
+                {c?.heroTitle || "Jutawala"}
+              </h1>
+            </div>
           )}
 
-          {/* Light Left Gradient Only for Text Contrast */}
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/35 to-transparent" />
-
-          {/* Overlay Content */}
-          <div className="relative z-10 flex min-h-[300px] flex-col justify-center space-y-4 px-6 py-10 sm:min-h-[340px] sm:px-10 md:min-h-[380px] lg:min-h-[420px] lg:px-16">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/30 bg-navy/50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Cash on Delivery · Bangladesh
-            </span>
-
-            <h1 className="max-w-2xl text-3xl font-black leading-[1.08] tracking-tight drop-shadow-sm sm:text-4xl lg:text-5xl xl:text-6xl">
-              {c?.heroTitle || "Step into style"}
-            </h1>
-
-            <p className="max-w-xl text-sm leading-relaxed text-white/95 drop-shadow-sm sm:text-base lg:text-lg">
-              {c?.heroText || "Quality shoes for everyone."}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#products"
-                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-2.5 text-sm font-bold text-navy shadow-md transition-all hover:bg-gray-100 active:scale-95 sm:text-base"
+          {(q || category) && (
+            <div className="absolute bottom-4 right-4 z-10">
+              <Link
+                href="/"
+                className="inline-flex items-center justify-center rounded-full bg-navy px-5 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-navy/90 sm:text-sm"
               >
-                Shop Now
-              </a>
-              {(q || category) && (
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center rounded-full border border-white/40 bg-navy/50 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy/70 sm:text-base"
-                >
-                  Clear Filter
-                </Link>
-              )}
+                Clear Filter
+              </Link>
             </div>
-
-            <div className="flex flex-wrap gap-x-6 gap-y-1.5 border-t border-white/25 pt-4 text-xs font-medium text-white/95 drop-shadow-sm">
-              <span>✓ Cash on Delivery</span>
-              <span>✓ Easy Size Exchange</span>
-              <span>✓ Fast Nationwide Shipping</span>
-            </div>
-          </div>
+          )}
         </section>
       </div>
 
-      <div className="mx-auto max-w-6xl space-y-14 px-4">
-        {/* Shop by Department */}
+      {/* Categories & Products — exact left/right scale with hero */}
+      <div className="mx-auto w-full max-w-[1440px] space-y-12 px-4 sm:px-6 lg:px-8">
         {departments.length > 0 && (
           <section className="space-y-5">
             <div className="flex items-end justify-between border-b border-gray-200 pb-3">
@@ -100,7 +76,7 @@ function Home() {
                   className="group flex flex-col items-center gap-2.5 rounded-2xl border border-gray-200/80 bg-white p-3 text-center transition-all hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md"
                 >
                   {d.image && (
-                    <div className="overflow-hidden rounded-full border border-gray-100 bg-gray-50 p-0.5">
+                    <div className="w-full overflow-hidden rounded-full border border-gray-100 bg-gray-50 p-0.5">
                       <img
                         src={d.image}
                         alt={d.title}
@@ -117,10 +93,9 @@ function Home() {
           </section>
         )}
 
-        {/* Products Grid */}
         <section id="products">
-        <HomeProducts />
-      </section>
+          <HomeProducts />
+        </section>
       </div>
     </div>
   );
